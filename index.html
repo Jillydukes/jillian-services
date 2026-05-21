@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jillian Ducato - Fractional CMO, Creative Direction, AI Implementation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --lime: #B8E63D;
+            --cyan: #5FD3D0;
+            --pink: #E94B7C;
+            --purple: #9B8FC4;
+            --coral: #FF8B6B;
+            --mint: #7FE8CD;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hero */
+        .hero {
+            width: 100%;
+            background: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--lime);
+            color: #1a1a1a;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Category Nav */
+        .category-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+            padding: 0 40px;
+            width: 100%;
+        }
+
+        .category-btn {
+            padding: 12px 24px;
+            border: 2px solid #1a1a1a;
+            background: transparent;
+            color: #1a1a1a;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn.active {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .category-btn:hover {
+            border-color: #555;
+        }
+
+        /* Services Section */
+        .services-section {
+            width: 100%;
+            background: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 36px;
+            transition: all 0.3s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            border-color: #1a1a1a;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+
+        .service-card.featured {
+            border: 2px solid var(--lime);
+            background: #fffef5;
+        }
+
+        .service-label {
+            display: inline-block;
+            background: var(--lime);
+            color: #1a1a1a;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: fit-content;
+        }
+
+        .service-label.cyan {
+            background: var(--cyan);
+            color: white;
+        }
+
+        .service-label.pink {
+            background: var(--pink);
+            color: white;
+        }
+
+        .service-label.purple {
+            background: var(--purple);
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .service-duration {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .service-card > p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .service-features li {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 10px;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--lime);
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        .service-cta {
+            display: block;
+            background: #1a1a1a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .service-cta:hover {
+            background: #333;
+        }
+
+        /* Process */
+        .how-it-works {
+            width: 100%;
+            background: #f9f9f9;
+            padding: 60px 40px;
+        }
+
+        .how-it-works h2 {
+            font-size: 48px;
+            margin-bottom: 48px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .process-step {
+            text-align: center;
+        }
+
+        .step-circle {
+            width: 70px;
+            height: 70px;
+            background: var(--lime);
+            color: #1a1a1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .process-step p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Why Me */
+        .why-me {
+            width: 100%;
+            background: white;
+            padding: 60px 40px;
+        }
+
+        .why-me h2 {
+            font-size: 48px;
+            margin-bottom: 48px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .why-icon {
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .why-item h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .why-item p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FAQ */
+        .faq-section {
+            width: 100%;
+            background: #f9f9f9;
+            padding: 60px 40px;
+        }
+
+        .faq-section h2 {
+            font-size: 48px;
+            margin-bottom: 48px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: #1a1a1a;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .faq-toggle {
+            font-size: 18px;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            width: 100%;
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .cta-footer h2 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .cta-footer p {
+            font-size: 16px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--lime);
+            color: #1a1a1a;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #a8d62d;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-btn {
+                font-size: 13px;
+                padding: 10px 20px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <div class="hero-badge">15+ years of marketing strategy & execution</div>
+        <h1>Services Built for Growth</h1>
+        <p>I work with healthcare systems, staffing companies, and growth-stage businesses. Whether you need a fractional CMO, creative direction, or AI implementation—let's build something that moves the needle.</p>
+    </div>
+</section>
+
+<!-- Category Navigation -->
+<div class="category-nav">
+    <button class="category-btn active" onclick="showCategory('cmo')">Fractional CMO</button>
+    <button class="category-btn" onclick="showCategory('creative')">Creative Direction</button>
+    <button class="category-btn" onclick="showCategory('strategy')">Strategy & Campaigns</button>
+    <button class="category-btn" onclick="showCategory('claude')">Claude Implementation</button>
+</div>
+
+<!-- Services Sections -->
+
+<!-- Fractional CMO -->
+<section id="cmo" class="services-section">
+    <div class="section-header">
+        <h2>Fractional CMO</h2>
+        <p>I'm your full-stack marketing department. Strategy, execution, creative direction—all in one brain, on a predictable retainer.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card featured">
+            <span class="service-label">Most Popular</span>
+            <h3>Fractional CMO</h3>
+            <p class="service-duration">10–20 hours/week • Ongoing</p>
+            <p>Full marketing strategy, campaign execution, creative direction, and AI operations. I own your marketing narrative and drive results.</p>
+            <ul class="service-features">
+                <li>Marketing strategy & planning</li>
+                <li>Campaign execution & management</li>
+                <li>Brand narrative & messaging</li>
+                <li>Creative direction oversight</li>
+                <li>Team leadership & training</li>
+                <li>AI workflow integration</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Fractional%20CMO%20-%20Let%27s%20Talk" class="service-cta">Let's Talk Strategy</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label cyan">Project-Based</span>
+            <h3>CMO by Project</h3>
+            <p class="service-duration">4–12 weeks • Scope-dependent</p>
+            <p>Need a marketing leader for a specific initiative? Rebrand, campaign launch, or hiring push. I own it from strategy to launch.</p>
+            <ul class="service-features">
+                <li>Project scoping & strategy</li>
+                <li>Full creative direction</li>
+                <li>Campaign management</li>
+                <li>Team coordination</li>
+                <li>Launch & measurement</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Project%20CMO%20-%20Let%27s%20Discuss" class="service-cta">Schedule Discovery Call</a>
+        </div>
+    </div>
+</section>
+
+<!-- Creative Direction -->
+<section id="creative" class="services-section hidden">
+    <div class="section-header">
+        <h2>Creative Direction</h2>
+        <p>I set the visual and narrative direction for your brand, campaigns, and content. From concept through execution, everything stays aligned to your vision.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card featured">
+            <span class="service-label">Brand Strategy</span>
+            <h3>Visual Storytelling & Brand Identity</h3>
+            <p class="service-duration">2–4 weeks • Strategic engagement</p>
+            <p>Develop a cohesive visual narrative for your brand. Color palette, typography, imagery direction, design system.</p>
+            <ul class="service-features">
+                <li>Brand audit & positioning</li>
+                <li>Visual identity direction</li>
+                <li>Color & typography system</li>
+                <li>Asset guidelines & templates</li>
+                <li>Design system architecture</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Visual%20Storytelling%20-%20Let%27s%20Build" class="service-cta">Start Creative Direction</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label pink">Campaign</span>
+            <h3>Campaign Creative Direction</h3>
+            <p class="service-duration">4–8 weeks • Per campaign</p>
+            <p>Concept, art direction, and creative leadership for your campaigns. Recruitment, employer brand, digital—whatever you're launching.</p>
+            <ul class="service-features">
+                <li>Campaign strategy & concept</li>
+                <li>Creative art direction</li>
+                <li>Asset design oversight</li>
+                <li>Copy direction & refinement</li>
+                <li>Multi-channel consistency</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Campaign%20Creative%20-%20Let%27s%20Chat" class="service-cta">Discuss Your Campaign</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label purple">Content</span>
+            <h3>Brand Voice & Content Direction</h3>
+            <p class="service-duration">Ongoing • 5–10 hours/week</p>
+            <p>Define your brand voice, messaging pillars, and content strategy. I guide copy, tone, and narrative across all channels.</p>
+            <ul class="service-features">
+                <li>Voice & messaging development</li>
+                <li>Content strategy framework</li>
+                <li>Copy direction & editing</li>
+                <li>Brand story architecture</li>
+                <li>Tone guide & guidelines</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Brand%20Voice%20-%20Let%27s%20Connect" class="service-cta">Let's Define Your Voice</a>
+        </div>
+    </div>
+</section>
+
+<!-- Strategy & Campaigns -->
+<section id="strategy" class="services-section hidden">
+    <div class="section-header">
+        <h2>Strategy & Campaigns</h2>
+        <p>From employer branding to recruitment campaigns to product launches—I design and execute campaigns that move your business forward.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card featured">
+            <span class="service-label">Strategic</span>
+            <h3>Employer Brand Strategy</h3>
+            <p class="service-duration">6–8 weeks • Strategic foundation</p>
+            <p>Build a compelling employer brand narrative. For healthcare, staffing, and growth companies competing for talent.</p>
+            <ul class="service-features">
+                <li>Brand positioning & narrative</li>
+                <li>Competitive research & analysis</li>
+                <li>Messaging & storytelling</li>
+                <li>Campaign strategy roadmap</li>
+                <li>Content framework</li>
+                <li>Measurement strategy</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Employer%20Brand%20-%20Let%27s%20Build" class="service-cta">Start Brand Strategy</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label cyan">Campaign</span>
+            <h3>Recruitment Marketing Campaign</h3>
+            <p class="service-duration">4–10 weeks • Per campaign</p>
+            <p>Full recruitment campaign: NP hiring, nursing, CNA, clinical roles. Strategy, creative, multi-channel execution, measurement.</p>
+            <ul class="service-features">
+                <li>Campaign strategy & positioning</li>
+                <li>Audience research & messaging</li>
+                <li>Creative concept & assets</li>
+                <li>Multi-channel execution</li>
+                <li>CMS/ATS integration</li>
+                <li>Reporting & optimization</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Recruitment%20Campaign%20-%20Let%27s%20Plan" class="service-cta">Plan Your Campaign</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label pink">Digital</span>
+            <h3>Digital Campaign Execution</h3>
+            <p class="service-duration">3–6 weeks • Per campaign</p>
+            <p>End-to-end digital campaign: LinkedIn, Meta, Google, email, website. Strategy, creative, setup, optimization, reporting.</p>
+            <ul class="service-features">
+                <li>Campaign strategy & planning</li>
+                <li>Audience targeting & research</li>
+                <li>Creative development</li>
+                <li>Platform setup & optimization</li>
+                <li>A/B testing & iteration</li>
+                <li>Reporting & insights</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Digital%20Campaign%20-%20Let%27s%20Execute" class="service-cta">Get Started</a>
+        </div>
+    </div>
+</section>
+
+<!-- Claude Implementation -->
+<section id="claude" class="services-section hidden">
+    <div class="section-header">
+        <h2>Claude Implementation</h2>
+        <p>I help you leverage Claude for workflow automation, content creation, and marketing operations. No technical skills required. Real business results.</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <span class="service-label">Foundation</span>
+            <h3>AI Strategy Audit</h3>
+            <p class="service-duration">4 weeks • Discovery engagement</p>
+            <p>Map your workflows. Identify where Claude automation creates ROI. Get a prioritized roadmap with 2–3 quick wins identified.</p>
+            <ul class="service-features">
+                <li>Workflow analysis & mapping</li>
+                <li>AI opportunity audit</li>
+                <li>ROI projections</li>
+                <li>Implementation roadmap</li>
+                <li>Quick wins identified</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=AI%20Audit%20-%20Let%27s%20Explore" class="service-cta">Book Audit</a>
+        </div>
+        <div class="service-card featured">
+            <span class="service-label">Most Popular</span>
+            <h3>Claude Workflow Build</h3>
+            <p class="service-duration">6–8 weeks • Full implementation</p>
+            <p>I architect and build a single Claude workflow from scratch. Email campaigns, sales outreach, design ops, content creation. Full handoff & training included.</p>
+            <ul class="service-features">
+                <li>Workflow design & architecture</li>
+                <li>Claude integration & setup</li>
+                <li>Tool/API connections</li>
+                <li>Testing & optimization</li>
+                <li>Team documentation</li>
+                <li>Training session</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Workflow%20Build%20-%20Let%27s%20Create" class="service-cta">Build Workflow</a>
+        </div>
+        <div class="service-card">
+            <span class="service-label purple">Ongoing</span>
+            <h3>Claude + Marketing Ops Retainer</h3>
+            <p class="service-duration">Ongoing • Strategic partnership</p>
+            <p>Ongoing Claude strategy, workflow building, and marketing operations. I manage and optimize your AI systems as your business evolves.</p>
+            <ul class="service-features">
+                <li>Strategic planning & direction</li>
+                <li>Workflow building & iteration</li>
+                <li>Performance optimization</li>
+                <li>New use case exploration</li>
+                <li>Team training & support</li>
+                <li>Ongoing support & evolution</li>
+            </ul>
+            <a href="mailto:jillian@jillydukes.com?subject=Claude%20Retainer%20-%20Let%27s%20Partner" class="service-cta">Start Partnership</a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <h2>How I Work</h2>
+    <div class="process-grid">
+        <div class="process-step">
+            <div class="step-circle">1</div>
+            <h3>Discovery</h3>
+            <p>We map your current state, goals, and constraints. I ask questions. You give honest answers. No surprises later.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">2</div>
+            <h3>Strategy</h3>
+            <p>I develop a strategy specific to your business. What to build, how, why. Everything has a reason.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">3</div>
+            <h3>Execution</h3>
+            <p>We execute. Creative development, campaign management, workflow building—I own it with you.</p>
+        </div>
+        <div class="process-step">
+            <div class="step-circle">4</div>
+            <h3>Measurement</h3>
+            <p>We measure what matters. Report on progress, optimize constantly, evolve the strategy as results come in.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Why Me -->
+<section class="why-me">
+    <h2>Why Work With Me</h2>
+    <div class="why-grid">
+        <div class="why-item">
+            <div class="why-icon">📊</div>
+            <div>
+                <h3>Deep Industry Knowledge</h3>
+                <p>15+ years in healthcare, staffing, and recruitment marketing. I understand your challenges.</p>
+            </div>
+        </div>
+        <div class="why-item">
+            <div class="why-icon">🎯</div>
+            <div>
+                <h3>One Person, Full Stack</h3>
+                <p>Strategy and execution in one brain. No handoffs. Clear accountability. Real ownership.</p>
+            </div>
+        </div>
+        <div class="why-item">
+            <div class="why-icon">🤖</div>
+            <div>
+                <h3>AI-First Thinking</h3>
+                <p>I build with Claude, not just talk about it. Your workflows are optimized for real business impact.</p>
+            </div>
+        </div>
+        <div class="why-item">
+            <div class="why-icon">🎨</div>
+            <div>
+                <h3>Creative + Strategic</h3>
+                <p>I don't separate creative from strategy. Every campaign is built on insight. Every design has purpose.</p>
+            </div>
+        </div>
+        <div class="why-item">
+            <div class="why-icon">🏡</div>
+            <div>
+                <h3>Local, Available</h3>
+                <p>Based in Upstate NY. I understand rural healthcare and small-business dynamics. Available for deep partnership.</p>
+            </div>
+        </div>
+        <div class="why-item">
+            <div class="why-icon">💯</div>
+            <div>
+                <h3>Transparent & Direct</h3>
+                <p>No fluff. I tell you what I think. If something won't work, I say it. If there's a better path, I suggest it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <h2>Questions?</h2>
+    <div class="faq-container">
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>What's the difference between a retainer and a project engagement?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">Retainer = Ongoing relationship. I'm part of your team for recurring monthly fee. Project = Defined scope and timeline. Both work; it depends on your needs and where you are.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Do you work with companies outside healthcare/staffing?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">Yes, but healthcare and staffing are my sweet spot. I know those industries deeply, which usually means better results. If you're in a different industry but the work is interesting and the fit is right, let's talk.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>What's the typical investment for an engagement?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">It depends on scope. Start with a discovery call so we can talk about your situation, timeline, and complexity. Then I'll give you a range specific to what you need.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>How much of my time will this take?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">For retainers: 3–5 hours/week from your team (reviews, decisions, feedback). For projects: varies by scope. I handle the bulk of the work. Initial discovery call is 1 hour; after that, I work mostly independently with check-ins as needed.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Do you sign long-term contracts?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">Retainers are month-to-month with a 30-day notice to end. Projects have defined timelines. No lock-in, but I'd rather work with people who want a long-term partnership. That's where the best work happens.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>How do we get started?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">Email me and tell me what you're working on or what challenge you're facing. We'll schedule a 20-minute conversation to see if we're a fit. No sales pitch, just a real conversation.</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Can I transition to a partnership brand later?</span>
+                <span class="faq-toggle">▼</span>
+            </div>
+            <div class="faq-answer">Absolutely. This site is my solo offering right now. As we build success together, we can discuss scaling with a partner and moving to a joint brand. That's the long-term vision.</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Footer -->
+<section class="cta-footer">
+    <h2>Ready to work together?</h2>
+    <p>Let's talk about your biggest marketing challenge right now. No obligation, no sales pitch. Just a real conversation about what's possible.</p>
+    <a href="mailto:jillian@jillydukes.com?subject=Let%27s%20Talk%20Services" class="cta-btn">Get in Touch</a>
+</section>
+
+<script>
+function showCategory(categoryId) {
+    // Hide all sections
+    const sections = document.querySelectorAll('.services-section');
+    sections.forEach(s => s.classList.add('hidden'));
+    
+    // Remove active from all buttons
+    const buttons = document.querySelectorAll('.category-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+    
+    // Show selected section
+    document.getElementById(categoryId).classList.remove('hidden');
+    
+    // Add active to clicked button
+    event.target.classList.add('active');
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleFaq(element) {
+    element.parentElement.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
